@@ -4,7 +4,6 @@ import com.scc.model.Medicine;
 
 import java.util.List;
 
-/** Shared console table for medicines, used by both the Pharmacist and Cashier menus. */
 final class MedicineTable {
     private MedicineTable() { }
 

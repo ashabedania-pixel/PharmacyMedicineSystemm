@@ -1,23 +1,24 @@
 package com.scc;
 
+import com.scc.dao.ActivityLogDao;
 import com.scc.dao.DatabaseInitializer;
 import com.scc.dao.UserDao;
 import com.scc.ui.Authentication;
 
+
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
-        // 1. Make sure the database and tables exist
         DatabaseInitializer.initialize();
 
-        // 2. Create the single shared instances
-        Scanner sc = new Scanner(System.in);
+        Scanner scanner = new Scanner(System.in);
+        ActivityLogDao logDao = new  ActivityLogDao();
         UserDao userDao = new UserDao();
 
-        // 3. Hand control to the authentication UI
-        new Authentication(userDao, sc).start();
-
-        sc.close();
+        Authentication auth = new Authentication(userDao, logDao, scanner);
+        auth.start();
+        scanner.close();
     }
 }
